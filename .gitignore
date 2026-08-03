@@ -1,0 +1,22 @@
+# --- Secrets: NEVER commit ---
+.env
+
+# --- Virtual environment (machine-specific, large) ---
+.venv/
+
+# --- Python bytecode cache ---
+__pycache__/
+*.pyc
+
+# --- Generated search stores (rebuilt automatically by the pipeline) ---
+chroma_store/
+chroma_baseline/
+
+# --- Local archive of old/scratch files  ---
+_archive/
+
+# --- OS / editor junk ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

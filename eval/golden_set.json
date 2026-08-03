@@ -1,0 +1,194 @@
+{
+  "description": "Golden evaluation set for the agentic-rag-evaluation project. Each item anchors ground truth to a SOURCE DOCUMENT (not a chunk id, which changes when chunking changes) plus a canonical reference answer. The 'category' tags what the question stresses, so results can be sliced per phase. All reference answers are grounded in the BlueRiver synthetic corpus.",
+  "categories": {
+    "exact_value": "A specific figure/price. Tests numeric precision and grounding.",
+    "exact_code": "A document ID / identifier lookup. Dense embeddings handle exact tokens poorly -> expected to recover with hybrid search (Phase 3).",
+    "table_fact": "Answer lives inside a table. Baseline flattens tables -> expected to recover with the parser fix (Phase 2).",
+    "multi_hop": "Requires combining 2+ facts, often across sections -> targets the agentic loop (Phase 5).",
+    "paraphrase": "Question worded far from the document's language. Stresses dense-retrieval brittleness (Phase 3 embeddings/hybrid).",
+    "constraint": "A non-obvious restriction / negative fact buried in prose. Tests faithfulness; a weak system guesses.",
+    "procedure": "A step sequence. Tests whether the steps stay intact through chunking/extraction."
+  },
+  "items": [
+    {
+      "id": "Q01",
+      "category": "exact_value",
+      "difficulty": "easy",
+      "question": "What is the monthly price of the Premium plan?",
+      "reference_answer": "AUD $1,250 per month excluding GST. Paid annually it is AUD $13,500 excluding GST, a 10% discount versus monthly billing.",
+      "source_doc": "BR-SUP-011",
+      "notes": "The anchor question we ran at baseline. Kept for continuity."
+    },
+    {
+      "id": "Q02",
+      "category": "exact_value",
+      "difficulty": "easy",
+      "question": "How much does the Standard plan cost per month?",
+      "reference_answer": "AUD $450 per month excluding GST (AUD $4,860 per year excluding GST if paid annually, a 10% discount).",
+      "source_doc": "BR-SUP-011",
+      "notes": "Does the baseline generalise the price lookup beyond Premium?"
+    },
+    {
+      "id": "Q03",
+      "category": "exact_value",
+      "difficulty": "medium",
+      "question": "What is the annual price of the Enterprise plan?",
+      "reference_answer": "AUD $34,560 per year excluding GST when paid annually (a 10% discount versus the $3,200 per month rate).",
+      "source_doc": "BR-SUP-011",
+      "notes": "Annual figure specifically; tests retrieval of the less-prominent number."
+    },
+    {
+      "id": "Q04",
+      "category": "exact_value",
+      "difficulty": "medium",
+      "question": "How much does the SSO setup service cost?",
+      "reference_answer": "AUD $1,500 excluding GST as a one-off implementation service (available on Premium).",
+      "source_doc": "BR-SUP-011",
+      "notes": "Add-on figure sitting in a long add-ons list."
+    },
+    {
+      "id": "Q05",
+      "category": "exact_code",
+      "difficulty": "medium",
+      "question": "What is the document ID for the login and access troubleshooting guide?",
+      "reference_answer": "BR-SUP-006.",
+      "source_doc": "BR-SUP-006",
+      "notes": "Exact-code lookup; dense search weakness."
+    },
+    {
+      "id": "Q06",
+      "category": "exact_code",
+      "difficulty": "medium",
+      "question": "Which document explains how to set up AmendAlert email notifications?",
+      "reference_answer": "BR-SUP-003, the AmendAlert Email Notifications Setup guide.",
+      "source_doc": "BR-SUP-003",
+      "notes": "Maps product name + identifier; hybrid should help."
+    },
+    {
+      "id": "Q07",
+      "category": "exact_code",
+      "difficulty": "medium",
+      "question": "Which support document covers IP-based access registration?",
+      "reference_answer": "BR-SUP-004, the IP-Based Access Registration Guide.",
+      "source_doc": "BR-SUP-004",
+      "notes": "Exact-identifier lookup. Expected to fail at baseline, recover with hybrid (Phase 3)."
+    },
+    {
+      "id": "Q08",
+      "category": "table_fact",
+      "difficulty": "medium",
+      "question": "How many alert profiles does the Standard plan allow?",
+      "reference_answer": "10 alert profiles.",
+      "source_doc": "BR-SUP-011",
+      "notes": "Lives in the feature comparison table."
+    },
+    {
+      "id": "Q09",
+      "category": "table_fact",
+      "difficulty": "medium",
+      "question": "How many named users are included with the Enterprise plan?",
+      "reference_answer": "Up to 250 named users are included; additional 100-user packs are available at AUD $600 per month.",
+      "source_doc": "BR-SUP-011",
+      "notes": "Table fact plus an adjacent add-on detail."
+    },
+    {
+      "id": "Q10",
+      "category": "table_fact",
+      "difficulty": "medium",
+      "question": "What is the audit log retention period for the Premium plan?",
+      "reference_answer": "180 days.",
+      "source_doc": "BR-SUP-011",
+      "notes": "Answer is in a comparison table. Baseline flattens tables; may be unretrievable until Phase 2."
+    },
+    {
+      "id": "Q11",
+      "category": "table_fact",
+      "difficulty": "medium",
+      "question": "What does it cost to add 10 named users to a subscription?",
+      "reference_answer": "AUD $120 per month excluding GST (available on Standard and Premium).",
+      "source_doc": "BR-SUP-011",
+      "notes": "Add-ons table row."
+    },
+    {
+      "id": "Q12",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "question": "A Premium customer wants both IP-based access and single sign-on set up. What extra charges apply?",
+      "reference_answer": "The IP-based access add-on is AUD $250 per month per organisation, and SSO setup is a one-off AUD $1,500 excluding GST. Both are available on Premium.",
+      "source_doc": "BR-SUP-011",
+      "notes": "Requires combining two separate add-on facts."
+    },
+    {
+      "id": "Q13",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "question": "Can a Standard customer do point-in-time historical research, and if not, what plan is required?",
+      "reference_answer": "No. Point-in-time research is provided by EraView Research, which is included only in Premium and Enterprise. A Standard customer would need to upgrade to Premium (a Premium trial may be offered if approved by Sales).",
+      "source_doc": "BR-SUP-011",
+      "notes": "Negative answer + remediation; combines entitlement facts."
+    },
+    {
+      "id": "Q14",
+      "category": "paraphrase",
+      "difficulty": "medium",
+      "question": "A client keeps complaining they're getting flooded with notification emails all day. How can we cut that down for them?",
+      "reference_answer": "Change the AmendAlert alert frequency from immediate to a daily digest or weekly digest. Daily digest is recommended for broad subject and saved-search alerts; weekly digest suits monitoring folders.",
+      "source_doc": "BR-SUP-003",
+      "notes": "Wording ('flooded') is nowhere in the doc. Stresses dense retrieval."
+    },
+    {
+      "id": "Q15",
+      "category": "paraphrase",
+      "difficulty": "medium",
+      "question": "What details do we need from a customer before we can let their whole office open content based on their network address?",
+      "reference_answer": "For IP-based (approved network) access the customer must provide public static IP addresses or CIDR ranges, the organisation name, a technical contact, the preferred/effective activation date, and confirmation that the IP ranges are controlled by the organisation. Private ranges (10.x.x.x, 172.16.x.x, 192.168.x.x) are not accepted.",
+      "source_doc": "BR-SUP-004",
+      "notes": "Heavily reworded version of the IP-access requirements."
+    },
+    {
+      "id": "Q16",
+      "category": "constraint",
+      "difficulty": "hard",
+      "question": "If a customer is set up with IP-based network access, can they also receive AmendAlert email alerts on that account?",
+      "reference_answer": "No. When IP-based access is enabled, a shared multi-user organisation account is created, and email alerts cannot be configured on it. The customer needs a personal named-user account to set up email alerts.",
+      "source_doc": "BR-SUP-004",
+      "notes": "Non-obvious negative constraint buried in prose. A weak system answers 'yes'."
+    },
+    {
+      "id": "Q17",
+      "category": "constraint",
+      "difficulty": "hard",
+      "question": "Does a Premium customer get IP-based access automatically?",
+      "reference_answer": "No. Premium customers can use IP-based access only when the IP-based access add-on is active on the account. Without the add-on they must use named-user login.",
+      "source_doc": "BR-SUP-011",
+      "notes": "Conditional constraint; tests precise grounding."
+    },
+    {
+      "id": "Q18",
+      "category": "constraint",
+      "difficulty": "medium",
+      "question": "Can a shared mailbox be used for a named-user login?",
+      "reference_answer": "No. Named users must have a unique work email address; shared mailbox access is not permitted for named-user login.",
+      "source_doc": "BR-SUP-011",
+      "notes": "Short negative rule."
+    },
+    {
+      "id": "Q19",
+      "category": "procedure",
+      "difficulty": "medium",
+      "question": "What are the steps to reset a user's password?",
+      "reference_answer": "1) Search for the user in AccessForge. 2) Confirm the user belongs to the expected organisation. 3) Check whether the account is locked, expired, or disabled. 4) Select Send password reset. 5) Ask the user to open only the latest reset email. 6) If no email arrives, check mail delivery status and customer filtering rules.",
+      "source_doc": "BR-SUP-006",
+      "notes": "Ordered step list; tests whether steps survive chunking intact."
+    },
+    {
+      "id": "Q20",
+      "category": "procedure",
+      "difficulty": "medium",
+      "question": "What are the steps to create a new customer profile in AccessForge?",
+      "reference_answer": "1) Open AccessForge and choose Organisations. 2) Select Create organisation. 3) Enter the organisation display name and customer reference. 4) Select the requested access method. 5) Create the primary organisation administrator. 6) Assign the subscription group and seat allocation. 7) Save the record and run Validate profile. 8) Send the activation summary to the support ticket.",
+      "source_doc": "BR-SUP-002",
+      "notes": "Eight-step procedure from the profile-creation guide."
+    }
+  ]
+}

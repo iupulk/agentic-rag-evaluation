@@ -1,0 +1,19 @@
+# ---- Core RAG framework (LlamaIndex) ----
+llama-index-core
+llama-index-llms-anthropic
+llama-index-embeddings-huggingface
+llama-index-vector-stores-chroma
+llama-index-retrievers-bm25
+
+# ---- Structure-aware document parsing ----
+unstructured[docx]
+
+# ---- Evaluation (RAGAS) ----
+# ragas is pinned: the harness works around a known import bug in this exact version.
+ragas==0.4.3
+langchain-anthropic
+langchain-huggingface
+
+# ---- Utilities ----
+python-dotenv
+pandas
